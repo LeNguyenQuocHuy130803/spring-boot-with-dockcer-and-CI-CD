@@ -51,22 +51,22 @@ jobs:
             ~/.gradle/caches
             ~/.gradle/wrapper
           # Key để định danh cache dựa trên OS và hash của file gradle
-          key: ${{ runner.os }}-gradle-${{ hashFiles('demo/**/*.gradle*', 'demo/**/gradle-wrapper.properties') }}
+          key: ${{ runner.os }}-gradle-${{ hashFiles('WorkWite-Repo-BE/**/*.gradle*', 'WorkWite-Repo-BE/**/gradle-wrapper.properties') }}
           # Fallback keys nếu không tìm thấy cache chính xác
           restore-keys: |
             ${{ runner.os }}-gradle-
 
       # Bước 4: Cấp quyền thực thi cho file gradlew (Gradle Wrapper)
       - name: Make gradlew executable
-        run: chmod +x ./demo/gradlew
+        run: chmod +x ./WorkWite-Repo-BE/gradlew
 
       # Bước 5: Chạy unit tests (hiện tại đang bị comment) nếu sau này có CI/CD có ứng dụng thêm unit test thì dùng
       # Nên bỏ comment để đảm bảo code quality trước khi deploy
       # - name: Run tests
-      #   run: cd demo && ./gradlew test
+      #   run: cd WorkWite-Repo-BE && ./gradlew test
       # Bước 6: Build ứng dụng Spring Boot thành file JAR
       - name: Build with Gradle
-        run: cd demo && ./gradlew clean bootJar --no-daemon
+        run: cd WorkWite-Repo-BE && ./gradlew clean bootJar --no-daemon
         # clean: xóa thư mục build cũ
         # bootJar: tạo file JAR có thể chạy độc lập (executable JAR)
         # --no-daemon: không sử dụng Gradle daemon để tránh memory leak
